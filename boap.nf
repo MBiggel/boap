@@ -6,7 +6,7 @@ nextflow.enable.dsl=2
  * ONT WGS ASSEMBLY PIPELINE
  * ------------------------------------------------------------------------ */
 
-def version = "1.0.1"
+def version = "1.1.0"
 
 // Display version and exit if --version is called
 if (workflow.commandLine.contains('--version')) {
@@ -65,7 +65,7 @@ process NANOQ {
 
     script:
     """
-    nanoq --input ${reads} --min-len ${params.min_contig_len} --min-qual 10 --output-type g -r nanoq_report.txt -H -o ${sampleid}_q10.fastq.gz
+    nanoq --input ${reads} --min-len 1000 --min-qual 10 --output-type g -r nanoq_report.txt -H -o ${sampleid}_q10.fastq.gz
 
     awk -v id="${sampleid}" -v OFS='\\t' '{\$1=\$1} NR==1 {print "sample_id", \$0} NR>1 {print id, \$0}' nanoq_report.txt > ${sampleid}_nanoq_report.tsv
     """
@@ -211,7 +211,7 @@ process ALPAQA {
     def mask_q    = params.mask_threshold
     """
     # 1. Run alpaqa
-    alpaqa.py -i ${fastq} -o ${sampleid}_alpaqa.tsv -t 1
+    alpaqa -i ${fastq} -o ${sampleid}_alpaqa.tsv -t 1
 
     # 2. Check LQB/Mbp and conditionally run masking
     lqb_val=\$(awk 'NR>1 {print \$4}' ${sampleid}_alpaqa.tsv)
@@ -221,7 +221,7 @@ process ALPAQA {
     
     if [ "\$do_mask" -eq 1 ]; then
         echo "Sample ${sampleid}: LQB/Mbp (\$lqb_val) >= ${lqb_limit}. Masking with Q<${mask_q}..."
-        fastq2a.py -i ${fastq} -o ${sampleid}_q${mask_q}_masked.fasta -q ${mask_q}
+        python -m alpaqa.fastq2a -i ${fastq} -o ${sampleid}_q${mask_q}_masked.fasta -q ${mask_q}
     else
         echo "Sample ${sampleid}: LQB/Mbp (\$lqb_val) < ${lqb_limit}. No masking needed."
     fi

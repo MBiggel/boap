@@ -11,5 +11,6 @@ dependencies:
   - flye=2.9.6
   - dnaapler=1.3.0
   - seqkit=2.12.0
-  - medaka=2.2.0
+  - medaka=2.2.2
   - scipy=1.17.0
+  - alpaqa-bio=0.1.4
