@@ -4,10 +4,12 @@
 
 BOAP takes raw reads (FASTQ or BAM) and produces high-quality, circularized, and polished assemblies with reports on assembly completeness and accuracy. For assemblies identified as error-prone, BAOP automatically provides additional assembly files with masked low-quality bases (LQBs) for improved accuracy in cgMLST analyses.
 
+## Updates
+- v1.1.0: Updated environment.yml to medaka v2.2.2 for compatibility with the HAC@6.0.0 basecalling model
 
 ## Pipeline overview
 
-1.  **Input**: Accepts raw `.fastq.gz` or `.bam` files generated using SUP/HAC (`v5.0` / `v5.2`) basecalling. BAM files are automatically converted to FASTQ.
+1.  **Input**: Accepts raw `.fastq.gz` or `.bam` files generated using SUP/HAC (`v5.0` / `v5.2` / `v6.0`) basecalling. BAM files are automatically converted to FASTQ.
 2.  **Quality Filtering (Nanoq)**: Filters reads based on minimum quality (Q10) and minimum length (1,000 bp).
 3.  **Genome Size Estimation**: Uses `Raven` to estimate genome size from a rapid preliminary assembly. Alternatively accepts  user-provided size (e.g., `5m`) to skip raven assembly.
 4.  **Downsampling (Filtlong)**: Downsamples high-quality reads to a target coverage (default 100x) based on mean quality (without additional length filtering).
@@ -107,7 +109,7 @@ results/
 The alpaqa report provides information on assembly accuracy and potential systematic errors. See the [alpaqa](https://github.com/MBiggel/alpaqa) for more details.
 
 ## Downstream cgMLST analyses of LQB-masked assemblies
-For assemblies flagged as error-prone, the masked output files minimize false-positive allele calls in cgMLST tools (e.g. Ridom SeqSphere+) that interpret masked ("N") bases as missing. While this improves accuracy, the percentage of good targets (or total number of called loci) must be taken into account when interpreting cluster analyses.
+For assemblies flagged as error-prone, the masked output files minimize false-positive allele calls in cgMLST tools (e.g. pyMLST, Ridom SeqSphere+) that interpret masked ("N") bases as missing. While this improves accuracy, the percentage of good targets (or total number of called loci) must be taken into account when interpreting cluster analyses.
 
 ## References
 **Seqkit**: https://github.com/shenwei356/seqkit
