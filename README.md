@@ -1,5 +1,7 @@
 # # BOAP: Bacterial ONT Assembly Pipeline
 
+> Biggel M, Cernela N, Horlbog J, DeMott MS, Dedon PC, Hall MB, Chen J, Smith P, Carleton HA, Stephan R, Urban L. Standalone nanopore sequencing for foodborne pathogen surveillance: a large-scale evaluation and quality control framework. bioRxiv. 2026 https://doi.org/10.64898/2026.03.20.713089
+
 **BOAP** is a Nextflow-based automated pipeline for the assembly, polishing, and quality control of bacterial genomes using Oxford Nanopore Technologies (ONT) Whole Genome Sequencing data.
 
 BOAP takes raw reads (FASTQ or BAM) and produces high-quality, circularized, and polished assemblies with reports on assembly completeness and accuracy. For assemblies identified as error-prone, BAOP automatically provides additional assembly files with masked low-quality bases (LQBs) for improved accuracy in cgMLST analyses.
