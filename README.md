@@ -7,11 +7,12 @@
 BOAP takes raw reads (FASTQ or BAM) and produces high-quality, circularized, and polished assemblies with reports on assembly completeness and accuracy. For assemblies identified as error-prone, BAOP automatically provides additional assembly files with masked low-quality bases (LQBs) for improved accuracy in cgMLST analyses.
 
 ## Updates
-- v1.1.0: Updated environment.yml to medaka v2.2.2 for compatibility with the HAC@6.0.0 basecalling model
+- v1.1.0: Updated environment.yml to medaka v2.2.2 for compatibility with the HAC@6.0 basecalling model
+- v1.2.0: Updated environment.yml to flye v2.9.7 and, for compatibility with the HAC@6.1 basecalling model, medaka v2.3.0; uses the bacterial polishing model v2
 
 ## Pipeline overview
 
-1.  **Input**: Accepts raw `.fastq.gz` or `.bam` files generated using SUP/HAC (`v5.0` / `v5.2` / `v6.0`) basecalling. BAM files are automatically converted to FASTQ.
+1.  **Input**: Accepts raw `.fastq.gz` or `.bam` files generated using SUP/HAC (`v5.0` / `v5.2` / `v6.0` / `v6.1`) basecalling. BAM files are automatically converted to FASTQ.
 2.  **Quality Filtering (Nanoq)**: Filters reads based on minimum quality (Q10) and minimum length (1,000 bp).
 3.  **Genome Size Estimation**: Uses `Raven` to estimate genome size from a rapid preliminary assembly. Alternatively accepts  user-provided size (e.g., `5m`) to skip raven assembly.
 4.  **Downsampling (Filtlong)**: Downsamples high-quality reads to a target coverage (default 100x) based on mean quality (without additional length filtering).

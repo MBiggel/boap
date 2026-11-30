@@ -6,7 +6,7 @@ nextflow.enable.dsl=2
  * ONT WGS ASSEMBLY PIPELINE
  * ------------------------------------------------------------------------ */
 
-def version = "1.1.0"
+def version = "1.2.0"
 
 // Display version and exit if --version is called
 if (workflow.commandLine.contains('--version')) {
@@ -174,7 +174,7 @@ process MEDAKA2 {
     script:
     
     """
-    medaka_consensus -i ${reads} -d ${assembly} -o . -t ${task.cpus} -m r1041_e82_400bps_bacterial_methylation -q
+    medaka_consensus -i ${reads} -d ${assembly} -o . -t ${task.cpus} -m r1041_e82_400bps_bacterial_methylation_v2 -q
     
     grep ">" ${assembly} | sed 's/^>//g' | sed 's/orig_[^ ]* //g' > original_headers_clean.txt
 
